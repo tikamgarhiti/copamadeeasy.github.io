@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COPA Learning Portal</title>
+<style>
+:root{--navy:#14213d;--blue:#2457c5;--teal:#0f8b8d;--ink:#202938;--muted:#64748b;--bg:#f4f7fb;--line:#e5eaf2;--white:#fff;--green:#16834a;--red:#c33b3b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(115deg,#14213d,#2457c5);color:white;padding:22px max(22px,calc((100% - 1180px)/2))}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:13px;background:#ffffff20;display:grid;place-items:center;font-weight:800;font-size:20px;border:1px solid #ffffff55}
+h1{font-size:23px;margin:0}header p{margin:4px 0 0;color:#dbe7ff}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}.header-actions{display:flex;gap:8px;align-items:center}
+button,select,input{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:9px 14px;font-weight:650}
+.header-actions button{background:#ffffff18;color:white;border:1px solid #ffffff55}
+.layout{max-width:1180px;margin:24px auto;padding:0 18px;display:grid;grid-template-columns:250px 1fr;gap:20px}
+aside,.panel,.stat{background:var(--white);border:1px solid var(--line);border-radius:14px}
+aside{padding:16px;height:max-content;position:sticky;top:16px}
+.aside-title{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800;margin:4px 8px 10px}
+.navbtn{display:flex;width:100%;text-align:left;align-items:center;gap:10px;background:transparent;color:#344256;margin:3px 0;padding:11px 12px}
+.navbtn.active,.navbtn:hover{background:#edf3ff;color:var(--blue)}
+.navicon{width:22px;text-align:center}.side-note{margin-top:18px;padding:12px;border-radius:10px;background:#f0f7f7;color:#315c5d;font-size:13px}
+main{min-width:0}.welcome{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:2px 0 18px}
+.welcome h2{margin:0;font-size:23px}.welcome p{margin:3px 0;color:var(--muted)}
+.search{display:flex;gap:8px;max-width:330px;width:100%}.search input{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:white}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.stat{padding:15px 17px}.stat small{color:var(--muted);font-weight:650}.stat strong{display:block;font-size:25px;margin-top:4px;color:var(--navy)}
+.panel{padding:20px;margin-bottom:16px}.panel h3{margin:0 0 12px;font-size:18px}.muted{color:var(--muted)}
+.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.module{border:1px solid var(--line);border-radius:12px;padding:15px;background:white;transition:.15s}
+.module:hover{border-color:#9db6f4;transform:translateY(-1px)}
+.module-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.module h4{margin:8px 0 3px;font-size:16px}.module p{margin:0;color:var(--muted);font-size:13px}
+.pill{font-size:11px;background:#edf3ff;color:#2457c5;padding:4px 8px;border-radius:30px;font-weight:750}
+.progress{height:6px;background:#edf0f5;border-radius:9px;margin:13px 0 8px;overflow:hidden}.progress span{display:block;height:100%;background:var(--teal);width:0}
+.module-foot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+.primary{background:var(--blue);color:white}.secondary{background:#edf3ff;color:var(--blue)}.quiet{background:#f1f4f8;color:#3d4a5d}
+.hidden{display:none!important}.lesson-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.lesson-body{max-width:850px}.lesson-body h4{margin:20px 0 7px}.lesson-body p{margin:7px 0}.lesson-body ul{padding-left:22px}.callout{background:#f0f7ff;border-left:4px solid var(--blue);padding:12px 14px;border-radius:7px;margin:14px 0}
+.hindi{color:#334155}.note-tools{display:flex;gap:8px;flex-wrap:wrap}
+.question{border:1px solid var(--line);padding:16px;border-radius:12px;margin:12px 0}.question h4{margin:0 0 12px}.option{display:block;padding:9px 11px;border:1px solid var(--line);border-radius:8px;margin:7px 0;cursor:pointer}.option:hover{background:#f7f9fd}.option input{margin-right:9px}.option.correct{border-color:#80c99e;background:#effaf3}.option.wrong{border-color:#e6a0a0;background:#fff3f3}
+.feedback{font-size:13px;margin-top:8px;font-weight:650}.result{padding:15px;background:#f0f7f7;border-radius:10px;margin-top:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
+@media(max-width:800px){.layout{grid-template-columns:1fr}aside{position:static;display:flex;overflow:auto;gap:4px;padding:9px}.aside-title,.side-note{display:none}.navbtn{width:auto;white-space:nowrap;margin:0}.stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.module-grid{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:20px}.panel{padding:15px}.welcome h2{font-size:20px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="topline">
+  <div class="brand"><div class="logo">C</div><div><h1>COPA Learning Portal</h1><p>Computer Operator and Programming Assistant · अध्ययन और अभ्यास</p></div></div>
+  <div class="header-actions"><button id="langBtn" onclick="toggleLanguage()">हिन्दी / English</button><button onclick="resetProgress()">Reset progress</button></div>
+ </div>
+</header>
+<div class="layout">
+<aside>
+ <div class="aside-title">Learning menu</div>
+ <button class="navbtn active" data-page="dashboard" onclick="showPage('dashboard',this)"><span class="navicon">⌂</span> Dashboard</button>
+ <button class="navbtn" data-page="notes" onclick="showPage('notes',this)"><span class="navicon">▤</span> Study Notes</button>
+ <button class="navbtn" data-page="quiz" onclick="showPage('quiz',this)"><span class="navicon">✓</span> MCQ Practice</button>
+ <button class="navbtn" data-page="about" onclick="showPage('about',this)"><span class="navicon">ⓘ</span> About COPA</button>
+ <div class="side-note">Learn a topic, revise the key points, and test yourself with MCQs. आपकी नियमित तैयारी के लिए।</div>
+</aside>
+<main>
+<section id="dashboard">
+ <div class="welcome"><div><h2>Welcome, Trainee!</h2><p>Build your skills one topic at a time. अपनी गति से सीखें।</p></div><div class="search"><input id="moduleSearch" placeholder="Search modules..." oninput="filterModules()"></div></div>
+ <div class="stats">
+  <div class="stat"><small>Study modules</small><strong id="moduleCount">8</strong></div>
+  <div class="stat"><small>Questions attempted</small><strong id="attempted">0</strong></div>
+  <div class="stat"><small>Correct answers</small><strong id="correctCount">0</strong></div>
+ </div>
+ <div class="panel"><h3>Explore your syllabus</h3><p class="muted">Select a module to open its notes or start practice. The topics below are starter learning units; align or expand them with your current DGT/NCVT syllabus.</p><div class="module-grid" id="moduleGrid"></div></div>
+</section>
+<section id="notes" class="hidden">
+ <div class="panel">
+  <div class="lesson-head"><div><div class="pill">STUDY NOTES</div><h2 id="noteTitle" style="margin:9px 0 2px">Select a module</h2><p class="muted" id="noteSubtitle">Concepts, examples and revision points</p></div><div class="note-tools"><select id="noteModule" onchange="loadNote(this.value)" aria-label="Select module"></select><button class="secondary" onclick="startQuiz(currentModule)">Practice MCQs →</button></div></div>
+  <div class="lesson-body" id="noteContent"><p>Choose a module from the dashboard or the selector above.</p></div>
+ </div>
+</section>
+<section id="quiz" class="hidden">
+ <div class="panel">
+  <div class="lesson-head"><div><div class="pill">PRACTICE TEST</div><h2 style="margin:9px 0 2px">MCQ Practice</h2><p class="muted">Choose the best answer. सही विकल्प चुनें।</p></div><select id="quizModule" onchange="startQuiz(this.value)" aria-label="Choose quiz module"></select></div>
+  <div id="quizArea"></div>
+ </div>
+</section>
+<section id="about" class="hidden">
+ <div class="panel"><h2>About COPA</h2><p>COPA (Computer Operator and Programming Assistant) is a vocational trade focused on computer operation, office productivity, internet use, programming fundamentals, web development and related digital skills.</p><p class="hindi">COPA ट्रेड में कंप्यूटर संचालन, ऑफिस एप्लीकेशन, इंटरनेट, प्रोग्रामिंग की मूल बातें, वेब डेवलपमेंट तथा डिजिटल कार्य-कौशल का अध्ययन किया जाता है।</p><div class="callout"><b>For trainees:</b> Use the notes for concept revision and MCQs for self-assessment. Practical work on a computer is essential alongside theory.</div><h3>Learning approach</h3><ol><li>Read the topic notes.</li><li>Practise the related computer task.</li><li>Attempt MCQs without looking at the answer.</li><li>Revise incorrect answers and try again.</li></ol><p class="muted">Content note: This is an editable starter portal with sample learning content, not an official DGT/NCVT publication. Verify topic order and trade coverage against the latest applicable syllabus.</p></div>
+</section>
+</main>
+</div>
+<footer>COPA Learning Portal · Learning resource for trainees</footer>
+<script>
+const modules=[
+{id:'computer',title:'Computer Fundamentals',hi:'कंप्यूटर की मूल बातें',desc:'Hardware, software, memory and operating systems',count:3},
+{id:'os',title:'Operating System',hi:'ऑपरेटिंग सिस्टम',desc:'Functions, files, folders and system utilities',count:3},
+{id:'office',title:'Office Applications',hi:'ऑफिस एप्लीकेशन',desc:'Word processing, spreadsheets and presentations',count:3},
+{id:'internet',title:'Internet & Networking',hi:'इंटरनेट और नेटवर्किंग',desc:'Web, email, browsers and network basics',count:3},
+{id:'html',title:'HTML & CSS',hi:'HTML और CSS',desc:'Web page structure, elements and styling',count:3},
+{id:'programming',title:'Programming Fundamentals',hi:'प्रोग्रामिंग की मूल बातें',desc:'Algorithms, flowcharts, variables and logic',count:3},
+{id:'database',title:'Database Fundamentals',hi:'डेटाबेस की मूल बातें',desc:'Tables, records, keys and SQL concepts',count:3},
+{id:'cyber',title:'Cyber Safety',hi:'साइबर सुरक्षा',desc:'Passwords, malware, privacy and safe browsing',count:3}
+];
+const notes={
+computer:`<h3>1. What is a computer? / कंप्यूटर क्या है?</h3><p>A computer is an electronic device that accepts data as input, processes it according to instructions, stores it and produces information as output.</p><p class="hindi">कंप्यूटर एक इलेक्ट्रॉनिक उपकरण है जो डेटा इनपुट के रूप में प्राप्त करता है, निर्देशों के अनुसार प्रोसेस करता है, स्टोर करता है और परिणाम आउटपुट के रूप में देता है।</p><div class="callout"><b>IPO Cycle:</b> Input → Processing → Output. Storage supports saving data and results.</div><h4>Hardware and Software / हार्डवेयर और सॉफ्टवेयर</h4><ul><li><b>Hardware:</b> Physical parts such as keyboard, mouse, monitor, CPU cabinet, printer and storage drive.</li><li><b>Software:</b> Programs and instructions that tell hardware what to do. Examples: operating systems and applications.</li></ul><h4>Memory / मेमोरी</h4><ul><li><b>RAM:</b> Temporary, volatile working memory. Data is normally lost when power is off.</li><li><b>ROM:</b> Non-volatile memory used to store essential instructions.</li><li><b>Secondary storage:</b> HDD, SSD, pen drive and memory card store data for long-term use.</li></ul><h4>Quick revision / दोहराव</h4><p>CPU is commonly described through its control unit and arithmetic logic unit. A bit is a binary digit (0 or 1); 8 bits make one byte.</p>`,
+os:`<h3>Operating System / ऑपरेटिंग सिस्टम</h3><p>An operating system (OS) is system software that manages computer hardware and provides services for application programs and users.</p><p class="hindi">ऑपरेटिंग सिस्टम एक सिस्टम सॉफ्टवेयर है जो कंप्यूटर के हार्डवेयर और संसाधनों का प्रबंधन करता है तथा उपयोगकर्ता और एप्लीकेशन के बीच माध्यम का कार्य करता है।</p><h4>Main functions / प्रमुख कार्य</h4><ul><li>Process and memory management.</li><li>File and folder management.</li><li>Managing input/output devices.</li><li>Providing a user interface and security controls.</li></ul><h4>Files and folders / फाइल एवं फोल्डर</h4><p>A file stores information. A folder is used to organize files and other folders. File extensions often indicate file type, such as .txt, .jpg, .pdf and .docx.</p><div class="callout"><b>Remember:</b> GUI uses graphical elements such as windows, icons, menus and pointers. CLI accepts text commands.</div>`,
+office:`<h3>Office Applications / ऑफिस एप्लीकेशन</h3><p>Office productivity software helps create documents, calculate and analyse data, and prepare presentations.</p><h4>Word processing / वर्ड प्रोसेसिंग</h4><ul><li>Used to create and format text documents.</li><li>Common features: font formatting, paragraph alignment, tables, page setup, spell check and mail merge.</li><li>Save frequently and use suitable file names.</li></ul><h4>Spreadsheets / स्प्रेडशीट</h4><p>A spreadsheet organizes data in rows and columns. A cell is the intersection of a row and a column. Formulas generally begin with an equals sign (=).</p><div class="callout"><b>Examples:</b> =SUM(A1:A5), =AVERAGE(B1:B5). A cell reference such as B3 identifies column B and row 3.</div><h4>Presentations / प्रेजेंटेशन</h4><p>Presentations use slides to communicate information. Use readable fonts, consistent layouts and concise bullet points.</p>`,
+internet:`<h3>Internet & Networking / इंटरनेट और नेटवर्किंग</h3><p>The Internet is a global network of interconnected computer networks that communicate using standard protocols.</p><h4>Key terms / मुख्य शब्द</h4><ul><li><b>Browser:</b> Software used to access websites, e.g. Chrome, Firefox or Edge.</li><li><b>URL:</b> The address of a resource on the web.</li><li><b>Search engine:</b> Helps find information on the web.</li><li><b>Email:</b> Electronic messaging using sender and recipient addresses.</li><li><b>LAN:</b> Network covering a limited local area; <b>WAN:</b> Network spanning a large geographical area.</li></ul><div class="callout"><b>Protocol:</b> HTTP/HTTPS are used for web communication. HTTPS uses encryption to protect data in transit.</div><p class="hindi">ई-मेल में To मुख्य प्राप्तकर्ता, Cc अन्य दृश्यमान प्राप्तकर्ता और Bcc छिपे हुए प्राप्तकर्ता के लिए उपयोग होता है।</p>`,
+html:`<h3>HTML & CSS / HTML और CSS</h3><p>HTML (HyperText Markup Language) defines the structure and meaning of web page content. CSS (Cascading Style Sheets) controls presentation and layout.</p><h4>Basic HTML document</h4><pre style="background:#f4f6fa;padding:13px;border-radius:8px;overflow:auto">&lt;!DOCTYPE html&gt;\n&lt;html&gt;\n&lt;head&gt;\n  &lt;title&gt;My Page&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;h1&gt;Welcome&lt;/h1&gt;\n  &lt;p&gt;This is a paragraph.&lt;/p&gt;\n&lt;/body&gt;\n&lt;/html&gt;</pre><h4>Common elements / सामान्य टैग</h4><ul><li><b>&lt;h1&gt; to &lt;h6&gt;:</b> Headings.</li><li><b>&lt;p&gt;:</b> Paragraph; <b>&lt;a&gt;:</b> Hyperlink; <b>&lt;img&gt;:</b> Image.</li><li><b>&lt;ul&gt; / &lt;ol&gt; / &lt;li&gt;:</b> Lists.</li><li><b>&lt;table&gt;:</b> Tabular data; <b>&lt;tr&gt;, &lt;th&gt;, &lt;td&gt;:</b> Table row, header and data cell.</li></ul><div class="callout"><b>CSS example:</b> <code>p { color: blue; }</code> applies a text colour to paragraph elements. CSS can be inline, internal or external.</div><p class="hindi">HTML वेब पेज की संरचना बनाता है, जबकि CSS उसके रंग, फॉन्ट, दूरी और लेआउट को नियंत्रित करता है।</p>`,
+programming:`<h3>Programming Fundamentals / प्रोग्रामिंग की मूल बातें</h3><p>A program is a set of instructions written to perform a task. An algorithm is a finite, ordered set of steps to solve a problem.</p><h4>Problem-solving tools</h4><ul><li><b>Algorithm:</b> Step-by-step written solution.</li><li><b>Flowchart:</b> Diagrammatic representation using standard symbols.</li><li><b>Pseudocode:</b> Informal, language-independent description of program logic.</li></ul><h4>Basic concepts / मूल अवधारणाएँ</h4><ul><li><b>Variable:</b> Named storage location whose value may change.</li><li><b>Constant:</b> Value intended not to change during program execution.</li><li><b>Data type:</b> Defines the kind of value, such as integer, character or Boolean.</li><li><b>Operator:</b> Performs arithmetic, comparison or logical operations.</li></ul><div class="callout"><b>Control structures:</b> Sequence, selection (if/else) and iteration (loops).</div>`,
+database:`<h3>Database Fundamentals / डेटाबेस की मूल बातें</h3><p>A database is an organized collection of related data. A DBMS (Database Management System) is software used to create, store, retrieve and manage databases.</p><h4>Relational database terms</h4><ul><li><b>Table:</b> Data arranged in rows and columns.</li><li><b>Record/row:</b> One complete set of related fields.</li><li><b>Field/column:</b> One attribute of the data.</li><li><b>Primary key:</b> Uniquely identifies each record in a table.</li><li><b>Foreign key:</b> Refers to a key in another or the same table to create a relationship.</li></ul><h4>SQL / एसक्यूएल</h4><p>SQL is commonly used to work with relational databases. Examples include SELECT to retrieve data, INSERT to add rows, UPDATE to modify rows and DELETE to remove rows.</p><div class="callout"><b>Example:</b> <code>SELECT name FROM trainees;</code> retrieves the name column from the trainees table.</div>`,
+cyber:`<h3>Cyber Safety / साइबर सुरक्षा</h3><p>Cyber safety means using computers, networks and online services in a way that protects devices, information and privacy.</p><h4>Common threats / सामान्य खतरे</h4><ul><li><b>Phishing:</b> Fake messages or websites designed to steal information.</li><li><b>Malware:</b> Harmful software, including viruses, worms and ransomware.</li><li><b>Social engineering:</b> Manipulating people into revealing information or taking unsafe actions.</li></ul><h4>Good practices / सुरक्षित आदतें</h4><ul><li>Use long, unique passwords and a password manager.</li><li>Enable multi-factor authentication where available.</li><li>Keep operating systems and applications updated.</li><li>Do not open unexpected attachments or share OTPs/passwords.</li><li>Back up important files regularly.</li></ul><div class="callout"><b>Remember:</b> HTTPS helps protect data in transit, but it does not automatically prove that a website or seller is trustworthy.</div>`
+};
+const questions={
+computer:[['Which cycle describes the basic working of a computer?',['Input–Process–Output','Open–Save–Close','Read–Write–Print','Start–Stop–Restart'],0,'The basic IPO cycle is Input, Processing and Output.'],['Which memory is volatile?',['ROM','RAM','DVD','SSD'],1,'RAM is volatile working memory.'],['How many bits make one byte?',['2','4','8','16'],2,'One byte contains 8 bits.']],
+os:[['Which is system software?',['Paint','Operating system','Calculator app','Presentation file'],1,'An operating system is system software.'],['Which is a common file extension for PDF documents?',['.mp3','.jpg','.pdf','.exe'],2,'.pdf identifies a PDF document.'],['A GUI primarily uses:',['Only typed commands','Windows, icons and menus','Machine code','SQL queries'],1,'A GUI uses graphical elements.']],
+office:[['In a spreadsheet, a cell is:',['A whole worksheet','Intersection of row and column','A chart title','A file extension'],1,'A cell is at the intersection of a row and column.'],['Which function adds values?',['SUM','COUNTIF only','UPPER','LEFT'],0,'SUM adds numeric values.'],['Mail merge is commonly used to:',['Create personalised bulk documents','Compress files','Format a hard disk','Browse websites'],0,'Mail merge combines a template with a data source.']],
+internet:[['Which protocol is commonly used for secure web browsing?',['FTP','HTTPS','SMTP','POP3'],1,'HTTPS protects web traffic using encryption.'],['What does LAN stand for?',['Large Access Node','Local Area Network','Linked Application Number','Long Area Name'],1,'LAN means Local Area Network.'],['Which email field hides recipients from other recipients?',['To','Cc','Bcc','Subject'],2,'Bcc hides recipient addresses from other recipients.']],
+html:[['HTML is mainly used to define:',['Web page structure','Computer hardware','Network cables','Database backups'],0,'HTML defines page structure and content.'],['Which tag creates a hyperlink?',['<img>','<a>','<p>','<table>'],1,'The anchor element <a> creates hyperlinks.'],['CSS is used to control:',['Page presentation and layout','CPU temperature','Email delivery','File permissions'],0,'CSS controls visual presentation and layout.']],
+programming:[['An algorithm is:',['A hardware device','A finite step-by-step solution','A type of monitor','A file extension'],1,'An algorithm is an ordered set of steps.'],['Which structure is used for repetition?',['Sequence','Loop','Comment','Constant'],1,'Loops repeat a set of instructions.'],['A variable is:',['A named storage location','A printer setting','A network cable','A fixed output device'],0,'Variables hold values that may change.']],
+database:[['A primary key is used to:',['Uniquely identify a record','Format a document','Open a browser','Encrypt a monitor'],0,'A primary key uniquely identifies table records.'],['Which SQL command retrieves data?',['UPDATE','DELETE','SELECT','INSERT'],2,'SELECT retrieves data from tables.'],['A row in a database table is also called a:',['Field','Record','Query','Schema'],1,'A row is a record.']],
+cyber:[['Phishing attempts to:',['Improve screen resolution','Steal information through deception','Increase RAM','Format a spreadsheet'],1,'Phishing uses deceptive messages or sites to steal data.'],['Which is a safer password practice?',['Reuse one password everywhere','Share passwords with friends','Use unique long passwords','Write passwords in public posts'],2,'Use unique, long passwords for different accounts.'],['What should you do with an unexpected attachment?',['Open it immediately','Verify the sender before opening','Forward it to everyone','Disable antivirus'],1,'Verify unexpected attachments before opening them.']]
+};
+let currentModule='computer', language='en', quizState={index:0,answers:{},submitted:false};
+let progress=JSON.parse(localStorage.getItem('copaProgress')||'{"attempted":0,"correct":0,"done":[]}');
+function save(){localStorage.setItem('copaProgress',JSON.stringify(progress));updateStats()}
+function updateStats(){document.getElementById('attempted').textContent=progress.attempted;document.getElementById('correctCount').textContent=progress.correct}
+function showPage(page,btn){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(page).classList.remove('hidden');document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(btn)btn.classList.add('active')}
+function renderModules(){document.getElementById('moduleGrid').innerHTML=modules.map(m=>`<div class="module" data-search="${(m.title+' '+m.hi+' '+m.desc).toLowerCase()}"><div class="module-top"><span class="pill">${m.count} SAMPLE MCQs</span><span>📘</span></div><h4>${m.title}</h4><p>${m.hi}</p><p style="margin-top:5px">${m.desc}</p><div class="progress"><span style="width:${progress.done.includes(m.id)?'100':'0'}%"></span></div><div class="module-foot"><span>${progress.done.includes(m.id)?'Completed':'Ready to study'}</span><span><button class="quiet" onclick="openNotes('${m.id}')">Study notes</button> <button class="secondary" onclick="startQuiz('${m.id}')">Practice</button></span></div></div>`).join('')}
+function filterModules(){let q=document.getElementById('moduleSearch').value.toLowerCase();document.querySelectorAll('.module').forEach(el=>el.style.display=el.dataset.search.includes(q)?'':'none')}
+function fillSelectors(){['noteModule','quizModule'].forEach(id=>{document.getElementById(id).innerHTML=modules.map(m=>`<option value="${m.id}">${m.title} / ${m.hi}</option>`).join('')})}
+function openNotes(id){currentModule=id;document.getElementById('noteModule').value=id;loadNote(id);showPage('notes')}
+function loadNote(id){currentModule=id;let m=modules.find(x=>x.id===id);document.getElementById('noteTitle').textContent=m.title;document.getElementById('noteSubtitle').textContent=m.hi+' · '+m.desc;document.getElementById('noteContent').innerHTML=notes[id];}
+function startQuiz(id){currentModule=id;quizState={index:0,answers:{},submitted:false};document.getElementById('quizModule').value=id;showPage('quiz');renderQuestion()}
+function renderQuestion(){let qs=questions[currentModule],area=document.getElementById('quizArea');if(quizState.index>=qs.length){finishQuiz();return}let i=quizState.index,q=qs[i];area.innerHTML=`<div class="module-foot"><span>Question ${i+1} of ${qs.length}</span><span>${modules.find(m=>m.id===currentModule).title}</span></div><div class="progress"><span style="width:${(i/qs.length)*100}%"></span></div><div class="question"><h4>${q[0]}</h4>${q[1].map((o,j)=>`<label class="option"><input type="radio" name="answer" value="${j}" ${quizState.answers[i]===j?'checked':''}>${String.fromCharCode(65+j)}. ${o}</label>`).join('')}</div><div style="display:flex;justify-content:space-between;gap:10px"><button class="quiet" onclick="previousQuestion()" ${i===0?'disabled':''}>← Previous</button><button class="primary" onclick="nextQuestion()">${i===qs.length-1?'Submit test':'Next question →'}</button></div>`}
+function nextQuestion(){let chosen=document.querySelector('input[name="answer"]:checked');if(chosen)quizState.answers[quizState.index]=Number(chosen.value);if(quizState.index===questions[currentModule].length-1){finishQuiz()}else{quizState.index++;renderQuestion()}}
+function previousQuestion(){let chosen=document.querySelector('input[name="answer"]:checked');if(chosen)quizState.answers[quizState.index]=Number(chosen.value);quizState.index=Math.max(0,quizState.index-1);renderQuestion()}
+function finishQuiz(){let qs=questions[currentModule],score=qs.reduce((n,q,i)=>n+(quizState.answers[i]===q[2]?1:0),0);if(!quizState.submitted){progress.attempted+=Object.keys(quizState.answers).length;progress.correct+=score;if(score===qs.length&&!progress.done.includes(currentModule))progress.done.push(currentModule);save();quizState.submitted=true}document.getElementById('quizArea').innerHTML=`<div class="result"><h3>Test completed!</h3><p>You scored <b>${score} / ${qs.length}</b>.</p><p>${score===qs.length?'Excellent work!':'Review the explanations and try again.'}</p><button class="primary" onclick="startQuiz('${currentModule}')">Try again</button> <button class="secondary" onclick="openNotes('${currentModule}')">Review notes</button></div>${qs.map((q,i)=>`<div class="question"><h4>${i+1}. ${q[0]}</h4><p>Your answer: ${quizState.answers[i]===undefined?'Not answered':q[1][quizState.answers[i]]}</p><p style="color:${quizState.answers[i]===q[2]?'#16834a':'#c33b3b'}"><b>Correct answer: ${q[1][q[2]]}</b></p><p class="muted">${q[3]}</p></div>`).join('')}`}
+function toggleLanguage(){language=language==='en'?'hi':'en';document.getElementById('langBtn').textContent=language==='en'?'हिन्दी / English':'English / हिन्दी';document.querySelector('header p').textContent=language==='en'?'Computer Operator and Programming Assistant · अध्ययन और अभ्यास':'कंप्यूटर ऑपरेटर एंड प्रोग्रामिंग असिस्टेंट · Learn and practise';}
+function resetProgress(){if(confirm('Reset your saved quiz progress?')){progress={attempted:0,correct:0,done:[]};save();renderModules()}}
+fillSelectors();renderModules();updateStats();loadNote('computer');
+</script>
+</body>
+</html>
